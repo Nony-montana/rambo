@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Montana Collections - Sign In</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="./login.css">
+    <style>
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="login-container">
+            <div class="logo-container">
+                <div class="m-intro-left">M</div>
+                <div class="logo">M</div>
+                <div class="m-intro-right">M</div>
+            </div>
+        
+        <h1>Montana Collections</h1>
+        <h2>Where fashion meets creativity</h2>
+
+            <p class=' my-2' style="font-size: 14px;" id="displayMsg"></p>
+
+
+        <div class="input-group">
+            <input type="text" id="email" placeholder="email">
+        </div>
+        <div class="input-group">
+            <input type="text" id="password" placeholder="password">
+        </div>
+        
+        <div class="remember-group">
+            <input type="checkbox" id="remember-login">
+            <label for="remember-login">Remember login</label>
+        </div>
+
+        <button class="btn w-full mt-2 text-decoration-none"
+         style="color: white; background-color: #4a5f3a; border-radius: 10px; font-weight: bold;"
+        id="sign-in">
+                    Sign In
+        </button>
+
+        <div class="divider">
+            <span>OR CONTINUE WITH</span>
+        </div>
+
+        <div class="social-buttons">
+            <button class="btn btn-primary" id="sign-google">
+                <img src="https://www.google.com/favicon.ico" alt="Google">
+                <span>Sign in with Google</span>
+            </button>
+            <button class="btn btn-dark" id="sign-x">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000000'%3E%3Cpath d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'/%3E%3C/svg%3E" alt="X">
+                <span>Sign in with X</span>
+            </button>
+            <button class="btn btn-warning" id="sign-github">
+                <img src="https://github.githubassets.com/favicons/favicon.svg" alt="GitHub">
+                <span>Sign in with GitHub</span>
+            </button>
+        </div>
+         <small>New here?
+                 <a href="/signup.html" class="fw-bold mt-2"
+                 style="color: #4a5f3a;">
+                    Sign Up
+                </a>
+            </small>
+    </div>
+</div>
+
+    <script type="module">
+      import User from './User.js';
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+    import { GoogleAuthProvider, TwitterAuthProvider, getAuth, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword,  onAuthStateChanged,  GithubAuthProvider, signOut  } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+
+     const firebaseConfig = {
+    apiKey: "AIzaSyCtjxLknrkXq-S-7zV42rKK0mnJxOTxztA",
+    authDomain: "rambo-fc982.firebaseapp.com",
+    projectId: "rambo-fc982",
+    storageBucket: "rambo-fc982.firebasestorage.app",
+    messagingSenderId: "710191390760",
+    databaseURL: "https://rambo-fc982-default-rtdb.firebaseio.com",
+    appId: "1:710191390760:web:5d6d34cb6518f0950a551d"
+  };
+
+    const app = initializeApp(firebaseConfig);
+  const provider = new GoogleAuthProvider();
+  const twitterProvider = new TwitterAuthProvider();
+  const gitHubProvider = new GithubAuthProvider();
+  const auth = getAuth();
+
+document.getElementById('sign-google').addEventListener('click', () => {
+  signInWithPopup(auth, provider)
+    .then((result) => {
+      const user = result.user;
+
+      // Get email safely
+      let email = user.email || user.providerData?.[0]?.email || 'N/A';
+
+      // Split displayName
+      let firstname = user.displayName?.split(' ')[0] || 'User';
+      let lastname = user.displayName?.split(' ')[1] || '';
+
+      // Save user
+      let currentUser = new User(firstname, lastname, email, user.photoURL);
+      currentUser.saveUser();
+      localStorage.setItem("userId", user.uid);
+
+      displayMsg.innerHTML = `<p style="color:green;">Signed in successfully!</p>`;
+      setTimeout(() => {
+        window.location.href = "/dashboard.html";
+      }, 1500);
+    })
+    .catch((error) => {
+      console.log(error);
+    });
+});
+
+
+document.getElementById('sign-x').addEventListener('click', () => {
+  signInWithPopup(auth, twitterProvider)
+    .then((result) => {
+      const user = result.user;
+
+      let email = user.email || user.providerData?.[0]?.email || 'N/A';
+      let firstname = user.displayName?.split(' ')[0] || 'User';
+      let lastname = user.displayName?.split(' ')[1] || '';
+
+      let currentUser = new User(firstname, lastname, email, user.photoURL);
+      currentUser.saveUser();
+      localStorage.setItem("userId", user.uid);
+
+      displayMsg.innerHTML = `<p style="color:green;">Signed in successfully!</p>`;
+      setTimeout(() => {
+        window.location.href = "/dashboard.html";
+      }, 1500);
+    })
+    .catch((error) => {
+      console.log(error);
+    });
+});
+
+
+document.getElementById('sign-github').addEventListener('click', () => {
+  signInWithPopup(auth, gitHubProvider)
+    .then((result) => {
+      const user = result.user;
+
+      let email = user.email || user.providerData?.[0]?.email || 'N/A';
+      let firstname = user.displayName?.split(' ')[0] || 'User';
+      let lastname = user.displayName?.split(' ')[1] || '';
+
+      let currentUser = new User(firstname, lastname, email, user.photoURL);
+      currentUser.saveUser();
+      localStorage.setItem("userId", user.uid);
+
+      displayMsg.innerHTML = `<p style="color:green;">Signed in successfully!</p>`;
+      setTimeout(() => {
+        window.location.href = "/dashboard.html";
+      }, 1500);
+    })
+    .catch((error) => {
+      console.log(error);
+    });
+});
+
+
+
+document.getElementById('sign-in').addEventListener('click', () => {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value; 
+
+signInWithEmailAndPassword(auth, email, password)
+.then((userCredential) => {
+  const user = userCredential.user;
+
+  if(!user) {
+      displayMsg.innerHTML = `<p class='text-center' style="color:red;">No user found with these credentials.</p>`;
+      return;
+  }
+
+localStorage.setItem("user", JSON.stringify(user));
+
+
+localStorage.setItem("userId", JSON.stringify(user.uid));
+displayMsg.innerHTML = `<p style="color:green;">Signed in successfully!</p>`;
+  setTimeout(() => {
+   window.location.href = "/dashboard.html"
+  }, 2000);
+
+})
+.catch((error) => {
+ console.log(error)
+        displayMsg.innerHTML = `<p class='text-center' style="color:red;">No user found with these credentials. Please, sign up</p>`;
+
+});
+
+})
+//   onAuthStateChanged(auth, (user) => {
+  //   if (user) {
+//     console.log('user still active');
+  
+//   } else {
+//    console.log('no user active')
+//    window.location.href = "/login.html"
+//   }
+// });
+
+
+
+// document.getElementById('sign-out').addEventListener('click',()=>{
+//   signOut(auth).then(() => {
+//   console.log('user signed out successfully');
+// })
+// .catch((error) => {
+//  console.log(error);
+// });
+// })
+
+ 
+  
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj0m3wfJ6n3xZ5vL8z3B9RzE7L1pYnQH8r4x0J5h9rY4C8yT" crossorigin="anonymous"></script>
+</body>
+</html>

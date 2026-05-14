@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Montana Collections - Premium Fashion</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      overflow-x: hidden;
+      background: #f8f9fa;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(135deg, #4a5f3a 0%, #556b2f 100%) !important;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      padding: 1rem 0;
+    }
+
+    .navbar-brand {
+      font-size: 28px;
+      font-weight: 800;
+      color: white !important;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-nav {
+      width: 45px;
+      height: 45px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from {
+        transform: rotateY(0deg);
+      }
+
+      to {
+        transform: rotateY(360deg);
+      }
+    }
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-weight: 600;
+      margin: 0 10px;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover {
+      color: white !important;
+      transform: translateY(-2px);
+    }
+
+    .btn-custom {
+      background: white;
+      color: #4a5f3a;
+      font-weight: 700;
+      padding: 10px 30px;
+      border-radius: 10px;
+      border: none;
+      transition: all 0.3s;
+    }
+
+    .btn-custom:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #4a5f3a 0%, #6b7f5b 50%, #556b2f 100%);
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      color: white;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent);
+      border-radius: 50%;
+      top: -200px;
+      right: -200px;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      50% {
+        transform: translate(-50px, 50px);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-size: 72px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      font-size: 24px;
+      opacity: 0.95;
+      margin-bottom: 40px;
+    }
+
+    .hero-btn {
+      background: white;
+      color: #4a5f3a;
+      font-weight: 700;
+      padding: 18px 50px;
+      border-radius: 15px;
+      font-size: 18px;
+      border: none;
+      transition: all 0.4s;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Categories Section */
+    .categories {
+      padding: 100px 0;
+      background: #fff;
+    }
+
+    .section-title {
+      font-size: 48px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 60px;
+      background: linear-gradient(135deg, #4a5f3a 0%, #556b2f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .category-card {
+      border-radius: 25px;
+      overflow: hidden;
+      position: relative;
+      height: 400px;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .category-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .category-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+      z-index: 1;
+      transition: all 0.4s;
+    }
+
+    .category-card:hover::before {
+      background: linear-gradient(to bottom, transparent 0%, rgba(74, 95, 58, 0.8) 100%);
+    }
+
+    .category-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 30px;
+      z-index: 2;
+      color: white;
+    }
+
+    .category-title {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .category-desc {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    /* Men's Section */
+    .mens-bg {
+      background:
+        url('https://tse4.mm.bing.net/th/id/OIP.CPTS2m-jhCARKrlKenXPpgHaJ4?pid=Api&P=0&h=220');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Women's Section */
+    .womens-bg {
+      background:
+        url('https://tse1.mm.bing.net/th/id/OIP.x7oOMFNiX-ndJx-y98rX_gHaE9?pid=Api&P=0&h=220');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Accessories */
+    .accessories-bg {
+      background:
+        url('https://tse1.mm.bing.net/th/id/OIP.hKzCxnbdpzvGFOunvloLLwHaD4?pid=Api&P=0&h=220');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Jewelry */
+    .jewelry-bg {
+      background:
+        url('https://tse4.mm.bing.net/th/id/OIP.bxyIA1LrAaKnUuvrpItHngHaHa?pid=Api&P=0&h=220');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Features Section */
+    .features {
+      padding: 100px 0;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+
+    .feature-box {
+      text-align: center;
+      padding: 40px 30px;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      transition: all 0.4s;
+      height: 100%;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .feature-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #4a5f3a;
+    }
+
+    .feature-text {
+      color: #666;
+      font-size: 16px;
+    }
+
+    /* CTA Section */
+    .cta {
+      padding: 100px 0;
+      background: linear-gradient(135deg, #4a5f3a 0%, #556b2f 100%);
+      color: white;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: 30px;
+    }
+
+    .cta p {
+      font-size: 20px;
+      margin-bottom: 40px;
+      opacity: 0.95;
+    }
+
+    /* Footer */
+    .footer {
+      background: #2d3e28;
+      color: white;
+      padding: 60px 0 30px;
+    }
+
+    .footer h5 {
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .footer a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 10px;
+      transition: all 0.3s;
+    }
+
+    .footer a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .section-title {
+        font-size: 36px;
+      }
+
+      .category-card {
+        height: 300px;
+        margin-bottom: 20px;
+      }
+
+      .cta h2 {
+        font-size: 32px;
+      }
+    }
+
+    @media screen and (max-width:430px) {
+      .navbar-brand {
+        font-size: 15px;
+      }
+
+      .logo-nav {
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <div class="logo-nav">M</div>
+        Montana Collections
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item">
+            <a class="nav-link" href="/index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#categories">Collections</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#features">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/dashboard.html">Dashboard</a>
+          </li>
+          <li class="nav-item mb-2">
+            <a class="btn border-0 bg-transparent" href="/cart.html" style="background-color: #4a5f3a;">
+              🛒
+              <span class="badge text-bg-secondary" id="cartCount"></span>
+            </a>
+          </li>
+          <li class="nav-item ms-3">
+            <a href="/login.html" class="btn btn-custom" >Log In</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 hero-content">
+          <h1>Where Fashion<br>Meets Creativity</h1>
+          <p>Discover premium clothing, accessories, and jewelry that define your unique style</p>
+          <a href="/shop.html" class="hero-btn text-decoration-none">Explore Shop</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories" id="categories">
+    <div class="container">
+      <h2 class="section-title">Featured Products</h2>
+      <div class="row g-4">
+        <div class="col-lg-6 col-md-6">
+          <div class="category-card mens-bg">
+            <div class="category-content">
+              <h3 class="category-title">Men's Trousers</h3>
+              <p class="category-desc">Premium men pants / jeans </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-6">
+          <div class="category-card womens-bg">
+            <div class="category-content">
+              <h3 class="category-title">Men's Chain</h3>
+              <p class="category-desc">Bold statements in premium jewelrys</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-6">
+          <div class="category-card accessories-bg">
+            <div class="category-content">
+              <h3 class="category-title">Sneakers</h3>
+              <p class="category-desc">Step up your game with premium kicks</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-6">
+          <div class="category-card jewelry-bg">
+            <div class="category-content">
+              <h3 class="category-title">Bags</h3>
+              <p class="category-desc">Complete your look with style</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <h2 class="section-title">Why Choose Montana?</h2>
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="feature-box">
+            <div class="feature-icon">🚚</div>
+            <h3 class="feature-title">Free Shipping</h3>
+            <p class="feature-text">On orders over $100</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="feature-box">
+            <div class="feature-icon">⭐</div>
+            <h3 class="feature-title">Premium Quality</h3>
+            <p class="feature-text">Handpicked materials</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="feature-box">
+            <div class="feature-icon">🔄</div>
+            <h3 class="feature-title">Easy Returns</h3>
+            <p class="feature-text">30-day return policy</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="feature-box">
+            <div class="feature-icon">💳</div>
+            <h3 class="feature-title">Secure Payment</h3>
+            <p class="feature-text">100% protected</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta" id="contact">
+    <div class="container">
+      <h2>Ready to Elevate Your Style?</h2>
+      <p>Join thousands of satisfied customers who trust Montana Collections</p>
+      <a class="hero-btn text-decoration-none" href="/shop.html">Start Shopping Today</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5>Montana Collections</h5>
+          <p style="color: rgba(255,255,255,0.7);">Where fashion meets creativity</p>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5>Shop</h5>
+          <a href="/shop.html">Men's Collection</a>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5>Company</h5>
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5>Support</h5>
+          <a href="#">FAQ</a>
+          <a href="#">Shipping</a>
+          <a href="#">Returns</a>
+          <a href="#">Size Guide</a>
+        </div>
+      </div>
+      <hr style="border-color: rgba(255,255,255,0.2); margin: 40px 0 20px;">
+      <p class="text-center" style="color: rgba(255,255,255,0.7);">© 2026 Montana Collections. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+
+  <script>
+    // const user = localStorage.getItem("userId");
+
+    // if (!user) {
+    //   authUser.innerText = "Log In";
+    //   window.location.href = "/login.html";
+    // } else {
+    //   authUser.innerText = "Log Out";
+    //   authUser.href = "/login.html";
+    // }
+
+    const cart = localStorage.getItem('cart') || [];
+    const cartItems = cartItems.length
+
+    cartCount.innerHTML = cartItems
+
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>

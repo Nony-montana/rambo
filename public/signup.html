@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Montana Collections</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <!-- <div class="m-left">M</div> -->
+
+        <div class="login-container">
+            <div class="logo-container">
+                <div class="m-intro-left">M</div>
+                <div class="logo">M</div>
+                <div class="m-intro-right">M</div>
+            </div>
+
+            <h1>Montana Collections</h1>
+            <h2>Where fashion meets creativity</h2>
+
+            <p class=' my-2' style="font-size: 14px;" id="displayMsg"></p>
+
+            <div class="input-group">
+                <input type="text" id="fullname" placeholder="fullname">
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="email" placeholder="email">
+            </div>
+            <div class="input-group">
+                <input type="text" id="password" placeholder="password">
+            </div>
+
+            <button class="btn " id="sign-up"
+                style="color: white; background-color: #4a5f3a; border-radius: 10px; padding: 10px 20px; font-weight: bold; width: 100%;">
+                <span>Sign Up</span>
+            </button>
+
+            <small>Already have an account?
+                <a href="/login.html" class="fw-bold mt-2" style="color: #4a5f3a;">Log In</a>
+            </small>
+        </div>
+    </div>
+
+
+
+    <script type="module">
+        import User from './User.js';
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+        import { GoogleAuthProvider, getAuth, createUserWithEmailAndPassword, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCtjxLknrkXq-S-7zV42rKK0mnJxOTxztA",
+            authDomain: "rambo-fc982.firebaseapp.com",
+            projectId: "rambo-fc982",
+            storageBucket: "rambo-fc982.firebasestorage.app",
+            messagingSenderId: "710191390760",
+            databaseURL: "https://rambo-fc982-default-rtdb.firebaseio.com",
+            appId: "1:710191390760:web:5d6d34cb6518f0950a551d"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const provider = new GoogleAuthProvider();
+        const auth = getAuth();
+
+        document.getElementById('sign-up').addEventListener('click', () => {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const fullname = document.getElementById('fullname').value;
+
+            createUserWithEmailAndPassword(auth, email, password)
+                .then(async (userCredential) => {
+
+                    const user = userCredential.user;
+
+                    await updateProfile(user, {
+                        displayName: fullname
+                    });
+                    displayMsg.innerHTML = `<p style="color:green;">User registered successfully!</p>`;
+                  setTimeout(() => {
+                    window.location.href = "/login.html";
+                  }, 1500);
+
+                })
+                .catch((error) => {
+                    console.log(error);
+                    if(error.code === 'auth/email-already-in-use') {
+                        displayMsg.innerHTML = `<p style="color:red;">Invalid Credentials.</p>`;
+                        return;
+                    }
+                    if(error.code === 'auth/weak-password') {
+                        displayMsg.innerHTML = `<p style="color:red;">Password should be at least 6 characters.</p>`;
+                        return;
+                    }
+                    displayMsg.innerHTML = `<p style="color:red;">Error creating an account , please try again</p>`;
+                });
+
+        })
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj0m3wfJ6n3xZ5vL8z3B9RzE7L1pYnQH8r4x0J5h9rY4C8yT"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

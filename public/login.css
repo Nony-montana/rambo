@@ -1,0 +1,786 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+     
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4a5f3a 0%, #6b7f5b 25%, #556b2f 50%, #3d4f2f 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.page-wrapper {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-container {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 40px 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 450px;
+    backdrop-filter: blur(10px);
+}
+
+.logo-container {
+    text-align: center;
+    margin-bottom: 15px;
+    animation: fadeIn 0.9s ease-out;
+    position: relative;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, #4a5f3a 0%, #6b7f5b 50%, #556b2f 100%);
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    font-weight: 900;
+    color: white;
+    box-shadow: 0 18px 40px rgba(74, 95, 58, 0.6),
+                0 0 0 4px rgba(255, 255, 255, 0.3);
+    position: relative;
+    z-index: 2;
+    animation: logoCenter 1.2s cubic-bezier(0.34, 1.56, 0.64, 1), logoSpin3D 4s linear 1.5s infinite;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.logo::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    background: linear-gradient(135deg, #4a5f3a, #6b7f5b, #556b2f, #3d4f2f);
+    border-radius: 26px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.logo::after {
+    content: 'M';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.3);
+    transform: translateZ(-20px);
+    z-index: -1;
+}
+
+.logo:hover::before {
+    opacity: 1;
+    animation: glow 2s linear infinite;
+}
+
+.m-intro-left, .m-intro-right {
+    position: absolute;
+    font-size: 72px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #4a5f3a 0%, #6b7f5b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    z-index: 1;
+}
+
+.m-intro-left {
+    left: 50%;
+    transform: translateX(-50%);
+    animation: introRotateLeft 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.m-intro-right {
+    right: 50%;
+    transform: translateX(50%);
+    animation: introRotateRight 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes introRotateLeft {
+    0% {
+        left: 50%;
+        transform: translateX(-50%) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    100% {
+        left: -30px;
+        transform: translateX(0) rotate(-360deg) scale(0.4);
+        opacity: 0;
+    }
+}
+
+@keyframes introRotateRight {
+    0% {
+        right: 50%;
+        transform: translateX(50%) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    100% {
+        right: -30px;
+        transform: translateX(0) rotate(360deg) scale(0.4);
+        opacity: 0;
+    }
+}
+
+@keyframes logoCenter {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes logoSpin3D {
+    0% {
+        transform: rotateY(0deg);
+    }
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+@keyframes glow {
+    0%, 100% { filter: blur(8px); }
+    50% { filter: blur(12px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #4a5f3a 0%, #556b2f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    margin-bottom: 8px;
+    animation: fadeIn 0.9s ease-out 0.2s both;
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #556b2f;
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeIn 0.9s ease-out 0.3s both;
+    font-style: italic;
+}
+
+.input-group {
+    margin-bottom: 18px;
+    animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 17px 22px;
+    border: 2px solid #e5e5e5;
+    border-radius: 14px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    font-weight: 500;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #556b2f;
+    background: white;
+    box-shadow: 0 0 0 5px rgba(85, 107, 47, 0.12);
+    transform: translateY(-2px);
+}
+
+input[type="text"]::placeholder {
+    color: #aaa;
+    text-transform: capitalize;
+}
+
+.remember-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    animation: fadeIn 0.8s ease-out 0.5s both;
+}
+
+.remember-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    cursor: pointer;
+    accent-color: #556b2f;
+    flex-shrink: 0;
+}
+
+.remember-group label {
+    font-size: 14px;
+    color: #555;
+    cursor: pointer;
+    user-select: none;
+    font-weight: 500;
+}
+
+#sign-in {
+    width: 100%;
+    padding: 17px;
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(74, 95, 58, 0.5);
+    margin-top: 12px;
+    margin-bottom: 28px;
+    border: none;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.8s ease-out 0.6s both;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}
+
+#sign-in::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+#sign-in:hover::before {
+    width: 400px;
+    height: 400px;
+}
+
+#sign-in:hover {
+    box-shadow: 0 15px 40px rgba(74, 95, 58, 0.7);
+    transform: translateY(-3px);
+}
+
+#sign-in:active {
+    transform: scale(0.97);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 28px 0;
+    animation: fadeIn 0.8s ease-out 0.7s both;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 2px solid #e5e5e5;
+}
+
+.divider span {
+    padding: 0 18px;
+    color: #888;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.social-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 15px 24px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 15px;
+    border: 2px solid;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    text-transform: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: white;
+    cursor: pointer;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.5s ease, height 0.5s ease;
+}
+
+.btn:hover::before {
+    width: 400px;
+    height: 400px;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn img {
+    width: 22px;
+    height: 22px;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+.btn span {
+    position: relative;
+    z-index: 1;
+}
+
+#sign-google {
+    border-color: #4285f4;
+    color: #4285f4;
+    animation: fadeIn 0.8s ease-out 0.8s both;
+}
+
+#sign-google::before {
+    background: #4285f4;
+}
+
+#sign-google:hover {
+    color: white;
+    border-color: #4285f4;
+    box-shadow: 0 10px 30px rgba(66, 133, 244, 0.5);
+    transform: translateY(-3px);
+}
+
+#sign-x {
+    border-color: #000000;
+    color: #000000;
+    animation: fadeIn 0.8s ease-out 0.9s both;
+}
+
+#sign-x::before {
+    background: #000000;
+}
+
+#sign-x:hover {
+    color: white;
+    border-color: #000000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transform: translateY(-3px);
+}
+
+.btn-warning {
+    border-color: #333;
+    color: #333;
+    animation: fadeIn 0.8s ease-out 1s both;
+}
+
+.btn-warning::before {
+    background: #333;
+}
+
+.btn-warning:hover {
+    color: white;
+    border-color: #333;
+    box-shadow: 0 10px 30px rgba(51, 51, 51, 0.5);
+    transform: translateY(-3px);
+}
+
+small {
+    display: block;
+    text-align: center;
+    color: #555;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+small a {
+    text-decoration: none;
+}
+
+/* Responsive Breakpoints */
+
+/* Extra Small Devices (phones, less than 576px) */
+@media (max-width: 575.98px) {
+    body {
+        padding: 10px;
+    }
+
+    .login-container {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+
+    .logo-container {
+        height: 90px;
+        margin-bottom: 10px;
+    }
+
+    .logo {
+        width: 70px;
+        height: 70px;
+        font-size: 42px;
+        border-radius: 18px;
+    }
+
+    .logo::after {
+        font-size: 42px;
+    }
+
+    .m-intro-left, .m-intro-right {
+        font-size: 56px;
+    }
+
+    h1 {
+        font-size: 26px;
+        margin-bottom: 6px;
+    }
+
+    h2 {
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    input[type="text"] {
+        padding: 14px 18px;
+        font-size: 14px;
+        border-radius: 12px;
+    }
+
+    .remember-group {
+        margin-bottom: 16px;
+    }
+
+    .remember-group input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        margin-right: 8px;
+    }
+
+    .remember-group label {
+        font-size: 13px;
+    }
+
+    #sign-in {
+        padding: 14px;
+        font-size: 15px;
+        border-radius: 12px;
+        margin-bottom: 22px;
+    }
+
+    .divider {
+        margin: 22px 0;
+    }
+
+    .divider span {
+        padding: 0 12px;
+        font-size: 11px;
+    }
+
+    .social-buttons {
+        gap: 12px;
+    }
+
+    .btn {
+        padding: 13px 18px;
+        font-size: 14px;
+        border-radius: 12px;
+        gap: 10px;
+    }
+
+    .btn img {
+        width: 20px;
+        height: 20px;
+    }
+
+    small {
+        font-size: 13px;
+        margin-top: 12px;
+    }
+}
+
+/* Small Devices (landscape phones, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .login-container {
+        padding: 35px 25px;
+    }
+
+    .logo {
+        width: 80px;
+        height: 80px;
+        font-size: 48px;
+    }
+
+    .logo::after {
+        font-size: 48px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    h2 {
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    input[type="text"] {
+        padding: 15px 20px;
+    }
+
+    #sign-in {
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    .btn {
+        padding: 14px 20px;
+    }
+}
+
+/* Medium Devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    body {
+        padding: 20px;
+    }
+
+    .login-container {
+        padding: 40px 30px;
+        max-width: 480px;
+    }
+
+    .logo-container {
+        height: 105px;
+    }
+
+    .logo {
+        width: 85px;
+        height: 85px;
+        font-size: 52px;
+    }
+
+    .logo::after {
+        font-size: 52px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    h2 {
+        font-size: 15px;
+        margin-bottom: 35px;
+    }
+}
+
+/* Large Devices (desktops, 992px and up) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .login-container {
+        max-width: 460px;
+    }
+}
+
+/* Extra Large Devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+    .login-container {
+        max-width: 480px;
+    }
+}
+
+/* Landscape Orientation Adjustments */
+@media (max-height: 600px) and (orientation: landscape) {
+    body {
+        padding: 10px;
+    }
+
+    .login-container {
+        padding: 20px;
+        max-height: 95vh;
+        overflow-y: auto;
+    }
+
+    .logo-container {
+        height: 70px;
+        margin-bottom: 8px;
+    }
+
+    .logo {
+        width: 60px;
+        height: 60px;
+        font-size: 36px;
+    }
+
+    .logo::after {
+        font-size: 36px;
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 4px;
+    }
+
+    h2 {
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    .input-group {
+        margin-bottom: 12px;
+    }
+
+    input[type="text"] {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+
+    .remember-group {
+        margin-bottom: 12px;
+    }
+
+    #sign-in {
+        padding: 12px;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .divider {
+        margin: 15px 0;
+    }
+
+    .social-buttons {
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    small {
+        font-size: 12px;
+        margin-top: 10px;
+    }
+}
+
+/* Very Small Screens (iPhone SE, Galaxy Fold, etc.) */
+@media (max-width: 374.98px) {
+    body {
+        padding: 8px;
+    }
+
+    .login-container {
+        padding: 25px 15px;
+        border-radius: 18px;
+    }
+
+    .logo-container {
+        height: 80px;
+    }
+
+    .logo {
+        width: 65px;
+        height: 65px;
+        font-size: 38px;
+        border-radius: 16px;
+    }
+
+    .logo::after {
+        font-size: 38px;
+    }
+
+    .m-intro-left, .m-intro-right {
+        font-size: 48px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+        padding: 12px 15px;
+        font-size: 13px;
+    }
+
+    .input-group {
+        margin-bottom: 14px;
+    }
+
+    #sign-in {
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .btn {
+        padding: 12px 15px;
+        font-size: 13px;
+        gap: 8px;
+    }
+
+    .btn img {
+        width: 18px;
+        height: 18px;
+    }
+
+    .divider span {
+        font-size: 10px;
+        padding: 0 10px;
+    }
+
+    small {
+        font-size: 12px;
+    }
+}

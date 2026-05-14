@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Montana Collections - Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    /* Header/Navbar */
+    .dashboard-header {
+      background: linear-gradient(135deg, #4a5f3a 0%, #6b7f5b 50%, #556b2f 100%);
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand-logo {
+      width: 50px;
+      height: 50px;
+      background: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      color: #4a5f3a;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-text h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    .user-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    #person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #person img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: 3px solid white;
+      object-fit: cover;
+    }
+
+    #person .user-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #person .user-info h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    #person .user-info p {
+      font-size: 13px;
+      margin: 0;
+      opacity: 0.85;
+    }
+
+    #sign-out {
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      border: 2px solid white;
+      background: transparent;
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    #sign-out:hover {
+      background: white;
+      color: #4a5f3a;
+      transform: translateY(-2px);
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1400px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* Add Product Section */
+    .add-product-section {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-subtitle {
+      color: #7f8c8d;
+      margin-bottom: 25px;
+      font-size: 15px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      background: #f8f9fa;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #556b2f;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(85, 107, 47, 0.1);
+    }
+
+    #listProd {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #4a5f3a 0%, #556b2f 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(74, 95, 58, 0.3);
+    }
+
+    #listProd:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(74, 95, 58, 0.4);
+    }
+
+    #listProd:active {
+      transform: translateY(-1px);
+    }
+
+    /* Products Section */
+    .products-section {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    #productList {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    #productList .card {
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    #productList .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    #productList .card-img-top {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    #productList .card-body {
+      padding: 20px;
+    }
+
+    #productList .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    #productList .card-text {
+      color: #7f8c8d;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    #productList .btn-primary {
+      background: linear-gradient(135deg, #4a5f3a 0%, #556b2f 100%);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    #productList .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(74, 95, 58, 0.3);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #95a5a6;
+    }
+
+    .empty-state-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    .empty-state h3 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #7f8c8d;
+    }
+
+    .empty-state p {
+      font-size: 16px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .brand-section {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .user-section {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      #person {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .section-title {
+        font-size: 24px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #productList {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+
+      .add-product-section,
+      .products-section {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand-logo {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+      }
+
+      .brand-text h1 {
+        font-size: 20px;
+      }
+
+      .section-title {
+        font-size: 20px;
+      }
+
+      #productList {
+        grid-template-columns: 1fr;
+      }
+
+      #productList .card-img-top {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div class="header-content">
+      <div class="brand-section">
+        <div class="brand-logo">M</div>
+        <div class="brand-text">
+          <h1>Montana Collections</h1>
+          <p>Admin Dashboard</p>
+        </div>
+      </div>
+      <div class="user-section">
+        <div id="person"></div>
+        <button class="btn btn-danger" id="sign-out">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Add Product Section -->
+    <div class="add-product-section">
+      <h2 class="section-title">
+        <span>➕</span> Add New Product
+      </h2>
+      <p class="section-subtitle">Fill in the details below to list a new product in your collection</p>
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="prodName">Product Name</label>
+          <input type="text" id="prodName" placeholder="Enter product name">
+        </div>
+        <div class="form-group">
+          <label for="prodPrice">Price </label>
+          <input type="number" id="prodPrice" placeholder="0.00" step="0.01">
+        </div>
+        <div class="form-group">
+          <label for="prodQuantity">Quantity</label>
+          <input type="number" id="prodQuantity" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label for="prodImg">Image URL</label>
+          <input type="text" id="prodImg" placeholder="https://example.com/image.jpg">
+        </div>
+      </div>
+      
+      <button id="listProd">List Product</button>
+    </div>
+
+    <!-- Products List Section -->
+    <div class="products-section">
+      <h2 class="section-title">
+        <span>📦</span> Your Products
+      </h2>
+      <p class="section-subtitle">Manage and view all your listed products</p>
+      <div id="productList"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import User from './User.js';
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+    import { GoogleAuthProvider, TwitterAuthProvider, getAuth, signInWithPopup, createUserWithEmailAndPassword, onAuthStateChanged, signOut }
+      from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
+
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCtjxLknrkXq-S-7zV42rKK0mnJxOTxztA",
+      authDomain: "rambo-fc982.firebaseapp.com",
+      projectId: "rambo-fc982",
+      storageBucket: "rambo-fc982.firebasestorage.app",
+      messagingSenderId: "710191390760",
+      databaseURL: "https://rambo-fc982-default-rtdb.firebaseio.com",
+      appId: "1:710191390760:web:5d6d34cb6518f0950a551d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const provider = new GoogleAuthProvider();
+    const auth = getAuth();
+    const database = getDatabase();
+
+    let prodIndex;
+
+    document.getElementById('listProd').addEventListener('click', () => {
+      let prodList = {
+        productName: prodName.value,
+        productPrice: prodPrice.value,
+        productQuantity: prodQuantity.value,
+        prodImage: prodImg.value
+
+      }
+
+      const db = getDatabase()
+      let dbRef = ref(db, 'products/' + prodIndex)
+
+
+      set(dbRef, prodList)
+    })
+
+    let dbRef = ref(database, 'products/')
+    onValue(dbRef, (snapshot) => {
+      const data = snapshot.val();
+      console.log(data)
+
+
+ function formatNaira(price) {
+            const numPrice = parseFloat(price);
+            return '₦' + numPrice.toLocaleString('en-NG', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+      // if (!data) {
+      //   productList.innerHTML = "<p>Your product is empty 🛒</p>";
+      //   return;
+      // }
+
+      if (data === null) {
+        productList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🛒</div>
+            <h3>No Products Yet</h3>
+            <p>Start by adding your first product above</p>
+          </div>
+        `;
+        prodIndex = 0;
+        return;
+      } else {
+        prodIndex = data.length
+        productList.innerHTML = "";
+        data.map((product, index) => {
+          productList.innerHTML += `
+            <div class="card">
+              <img src="${product.prodImage}" class="card-img-top" alt="${product.productName}"/>
+              <div class="card-body">
+                <h5 class="card-title">${product.productName}</h5>
+                <p class="card-text">${formatNaira(product.productPrice)} • ${product.productQuantity} in stock</p>
+                <a href="#" class="btn btn-primary">View Details</a>
+              </div>
+            </div>
+          `
+        })
+      }
+    })
+
+
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        console.log('user still active');
+
+        user.email !== "john2015084@gmail.com" ? window.location.href = "./landing.html" : console.log('proceed to login');
+
+
+
+        let firstname = user.displayName.split(' ')[0] ? user.displayName.split(' ')[0] : user.fullname || 'User';
+        let lastname = user.displayName.split(" ")[1] ? user.displayName.split(" ")[1] : 'User' || " ";
+        let currentUser = new User(firstname, lastname, user.email, user.photoURL);
+
+        currentUser.saveUser();
+
+        document.getElementById('person').innerHTML =
+          `<img src="${user.photoURL || 'https://via.placeholder.com/45'}" alt="User Avatar">
+           <div class="user-info">
+             <h2>${firstname + " " + lastname}</h2>
+             <p>${user.email}</p>
+           </div>`
+
+
+
+      } else {
+        console.log('no user active');
+        window.location.href = "/login.html";
+      }
+    });
+
+    
+        document.getElementById('sign-out').addEventListener('click', () => {
+
+            signOut(auth).then(() => {
+                console.log("user signed out successfully");
+                let user = new User();
+                user.logoutUser();
+            })
+                .catch((error) => {
+                    console.log(error);
+                });
+        });
+
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+</body>
+
+</html>

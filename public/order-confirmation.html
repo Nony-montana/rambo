@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation | Montana Collections</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #fdfcf8 0%, #f9f6f0 50%, #faf7f2 100%);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(74, 95, 58, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(90, 114, 72, 0.04) 0%, transparent 50%);
+            animation: moveBackground 30s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes moveBackground {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(-5%, -5%);
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #4a5f3a 0%, #556b2f 100%) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: 800;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-nav {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            animation: spinSlow 6s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            from {
+                transform: rotateY(0deg);
+            }
+
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+
+        /* Success Animation */
+        .success-animation {
+            text-align: center;
+            padding: 60px 20px 40px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .checkmark-circle {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4a5f3a 0%, #5a7248 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(74, 95, 58, 0.3);
+            animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .checkmark {
+            font-size: 4rem;
+            color: white;
+            animation: checkmarkPop 0.3s ease 0.3s both;
+        }
+
+        @keyframes checkmarkPop {
+            0% {
+                transform: scale(0);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .success-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #4a5f3a 0%, #5a7248 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .success-message {
+            font-size: 1.2rem;
+            color: #6b7f5b;
+            margin-bottom: 10px;
+        }
+
+        .order-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e23;
+            margin-top: 20px;
+        }
+
+        /* Container */
+        .confirmation-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Order Details Card */
+        .details-card {
+            background: #fffefa;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow:
+                0 10px 40px rgba(74, 95, 58, 0.1),
+                0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .section-header {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #2c3e23;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(74, 95, 58, 0.2);
+        }
+
+        .section-icon {
+            font-size: 1.8rem;
+        }
+
+        /* Order Items */
+        .order-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(74, 95, 58, 0.1);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c3e23;
+            margin-bottom: 8px;
+        }
+
+        .item-price {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #4a5f3a;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        .info-block {
+            background: rgba(74, 95, 58, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #4a5f3a;
+        }
+
+        .info-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #6b7f5b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2c3e23;
+        }
+
+        /* Order Summary */
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            font-size: 1.1rem;
+        }
+
+        .summary-row.total {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #2c3e23;
+            margin-top: 15px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(74, 95, 58, 0.2);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            background: linear-gradient(135deg, #4a5f3a 0%, #5a7248 100%);
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 16px 40px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(74, 95, 58, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(74, 95, 58, 0.4);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #4a5f3a;
+            border: 2px solid #4a5f3a;
+            box-shadow: 0 6px 20px rgba(74, 95, 58, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: #4a5f3a;
+            color: white;
+        }
+
+        /* Timeline */
+        .order-timeline {
+            margin-top: 30px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .timeline-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 45px;
+            width: 2px;
+            height: calc(100% - 25px);
+            background: rgba(74, 95, 58, 0.2);
+        }
+
+        .timeline-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4a5f3a 0%, #5a7248 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(74, 95, 58, 0.3);
+        }
+
+        .timeline-dot.pending {
+            background: rgba(74, 95, 58, 0.2);
+            color: #4a5f3a;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding-top: 5px;
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            color: #2c3e23;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-desc {
+            color: #6b7f5b;
+            font-size: 0.95rem;
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #4a5f3a;
+            position: absolute;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .success-title {
+                font-size: 2rem;
+            }
+
+            .success-message {
+                font-size: 1rem;
+            }
+
+            .order-number {
+                font-size: 1.2rem;
+            }
+
+            .details-card {
+                padding: 25px 20px;
+            }
+
+            .section-header {
+                font-size: 1.3rem;
+            }
+
+            .order-item {
+                flex-direction: column;
+            }
+
+            .item-image {
+                width: 100%;
+                height: 200px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn-action {
+                width: 100%;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <div class="logo-nav">M</div>
+                <span>Montana Collections</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Success Animation -->
+    <div class="success-animation">
+        <div class="checkmark-circle">
+            <div class="checkmark">✓</div>
+        </div>
+        <h1 class="success-title">Order Confirmed!</h1>
+        <p class="success-message">Thank you for your purchase</p>
+        <p class="success-message">We've sent a confirmation email to <strong id="customerEmail"></strong></p>
+        <div class="order-number">
+            Order #<span id="orderNumber"></span>
+        </div>
+    </div>
+
+    <!-- Order Details -->
+    <div class="confirmation-container">
+        <!-- Order Items -->
+        <div class="details-card">
+            <h2 class="section-header">
+                <span class="section-icon">📦</span>
+                Order Details
+            </h2>
+            <div id="orderItems">
+                <!-- Items will be inserted here -->
+            </div>
+            <div class="order-timeline" style="margin-top: 40px;">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotal"></strong>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <strong id="shipping"></strong>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <strong id="total"></strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="details-card">
+            <h2 class="section-header">
+                <span class="section-icon">🚚</span>
+                Delivery & Payment Information
+            </h2>
+            <div class="info-grid">
+                <div class="info-block">
+                    <div class="info-label">Shipping Address</div>
+                    <div class="info-value" id="shippingAddress"></div>
+                </div>
+                <div class="info-block">
+                    <div class="info-label">Contact</div>
+                    <div class="info-value" id="contactInfo"></div>
+                </div>
+                <div class="info-block">
+                    <div class="info-label">Payment Method</div>
+                    <div class="info-value" id="paymentMethod"></div>
+                </div>
+                <div class="info-block">
+                    <div class="info-label">Estimated Delivery</div>
+                    <div class="info-value" id="deliveryDate">3-5 Business Days</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="details-card">
+            <h2 class="section-header">
+                <span class="section-icon">📍</span>
+                Order Tracking
+            </h2>
+            <div class="order-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot">✓</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Order Placed</div>
+                        <div class="timeline-desc" id="orderDate">Just now</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot pending">📋</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Order Processing</div>
+                        <div class="timeline-desc">We're preparing your items</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot pending">📦</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Shipped</div>
+                        <div class="timeline-desc">Your order is on the way</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot pending">🏠</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Delivered</div>
+                        <div class="timeline-desc">Package has been delivered</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="/shop.html" class="btn-action btn-secondary">🛍️ Continue Shopping</a>
+            <a href="/dashboard.html" class="btn-action">🏠 Back to Dashboard</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCtjxLknrkXq-S-7zV42rKK0mnJxOTxztA",
+            authDomain: "rambo-fc982.firebaseapp.com",
+            projectId: "rambo-fc982",
+            storageBucket: "rambo-fc982.firebasestorage.app",
+            messagingSenderId: "710191390760",
+            databaseURL: "https://rambo-fc982-default-rtdb.firebaseio.com",
+            appId: "1:710191390760:web:5d6d34cb6518f0950a551d"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth();
+
+        function formatNaira(price) {
+            const num = parseFloat(price || 0);
+            return '₦' + num.toLocaleString('en-NG', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function generateOrderNumber() {
+            const year = new Date().getFullYear();
+            const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+            return `MC-${year}-${random}`;
+        }
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = "/login.html";
+                return;
+            }
+
+            let orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+            if (!orders.length) {
+                console.warn("No order data found");
+                return;
+            }
+
+            let orderData = orders[orders.length - 1];
+
+            displayOrderConfirmation(orderData, user);
+        });
+
+
+        function displayOrderConfirmation(orderData, user) {
+
+            document.getElementById('orderNumber').textContent = generateOrderNumber();
+
+            document.getElementById('customerEmail').textContent = orderData.email || user.email || "N/A";
+
+            const orderItemsDiv = document.getElementById('orderItems');
+            orderItemsDiv.innerHTML = orderData.items.map(item => `
+        <div class="order-item">
+            <img src="${item.prodImage || ''}" class="item-image">
+            <div class="item-info">
+                <div class="item-name">${item.productName || 'Product'}</div>
+                <div class="item-price">${formatNaira(item.productPrice)}</div>
+            </div>
+        </div>
+    `).join('');
+
+            function parseNaira(value) {
+                if (!value) return 0;
+                return Number(value.toString().replace(/[₦,]/g, '')) || 0;
+            }
+            let subtotal = parseNaira(orderData.subtotal);
+
+            if (!subtotal && orderData.items?.length) {
+                subtotal = orderData.items.reduce((sum, item) => {
+                    return sum + Number(item.productPrice || item.price || 0);
+                }, 0);
+            }
+
+            let shipping = parseNaira(orderData.shipping) || 2500;
+            let total = parseNaira(orderData.total) || (subtotal + shipping);
+
+            document.getElementById('subtotal').textContent = formatNaira(subtotal);
+            document.getElementById('shipping').textContent = formatNaira(shipping);
+            document.getElementById('total').textContent = formatNaira(total);
+
+
+            document.getElementById('shippingAddress').textContent =
+                [orderData.address, orderData.city, orderData.state].filter(Boolean).join(', ') || "N/A";
+
+            document.getElementById('contactInfo').innerHTML =
+                `${orderData.phone || "N/A"}<br>${orderData.email || user.email}`;
+
+            document.getElementById('paymentMethod').textContent =
+                orderData.paymentMethod || "Card Payment";
+
+            const date = orderData.orderDate ? new Date(orderData.orderDate) : new Date();
+            document.getElementById('orderDate').textContent = date.toLocaleString('en-NG', {
+                month: 'long',
+                day: 'numeric',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = ['#4a5f3a', '#5a7248', '#6b7f5b'][Math.floor(Math.random() * 3)];
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        window.addEventListener('load', createConfetti);
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
